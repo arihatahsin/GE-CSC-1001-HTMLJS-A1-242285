@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Coin Flip Game</title>
+</head>
+<body>
+
+  <button onclick="playGame('heads')">heads</button>
+  <button onclick="playGame('tails')">tails</button>
+
+  <script>
+    let score = JSON.parse(localStorage.getItem('score')) || {
+      wins: 0,
+      losses: 0
+    };
+
+    function playGame(guess) {
+      let random = Math.random();
+      let result = random < 0.5 ? 'heads' : 'tails';
+
+      if (guess === result) {
+        console.log('You win!');
+        score.wins++;
+      } else {
+        console.log('You lose!');
+        score.losses++;
+      }
+
+      console.log('Score:', score);
+
+      localStorage.setItem('score', JSON.stringify(score));
+    }
+  </script>
+
+</body>
+</html>
